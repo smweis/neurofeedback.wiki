@@ -7,6 +7,7 @@ This page outlines all the steps necessary to initialize a real-time FMRI sessio
 5. Boot Matlab. `tbUseProject('neurofeedback');`
 6. Verify that the scanner computer is mounted (check the neurofeedbackLocalHook for the mount point, but default is `/tmp/realTime/RTexport_Current/`
 7. Verify that the parallel pool has started and is running. (`gcp` should have output - Connected: True). 
+
 TO ADD: 
 Registration check. 
 Sanity check for data quality (revise stimulus and runNeurofeedbackVerify scripts to do this). 
