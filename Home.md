@@ -1,1 +1,1 @@
-Welcome to the neurofeedback wiki!
+A list of procedures and protocols for use with this repository. 
