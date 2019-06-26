@@ -18,6 +18,10 @@ This page outlines all the steps necessary to initialize a real-time FMRI sessio
 6. Verify that the parallel pool has started and is running. (`gcp` should have output - Connected: True). 
 
 ## Ensure Real-time Pipeline Provides Sensible Data
-1. On the realtime-computer, in `runNeurofeedback.m`, run example #2 - Sanity check. 
+1. On the realtime-computer, in `runNeurofeedback.m`, run example #2 - Sanity check. If using an SBREF, fill out the SBREF pointing to the DICOM number on the server. (Or, separately, download and convert that file to NIFTI, to ensure it is the SBREF). Once the registration has been verified by eye, press 't' to begin the real-time directory checking. 
+2. On the stimulus-computer, in `runStimulusSequence.m`, run example #2 - Sanity Check. 
+3. As the stimulus sequence runs (alternating 12s trials of baseline followed by flashing), verify that the figure displays V1 signal oscillation. [NOTE: I HAVE NOT VERIFIED THAT THIS QUALITATIVE CHECK WORKS. THIS NEEDS TO BE ACTIVELY LOOKED AT]. 
+
+## Run the Q+ Study 
 How to run actual study. (Three separate streams - stimulus presentation, rt data collection, q+_TFE). 
 Also add suggested scanner protocol (SBREF; Verification run; SBREF; Run1; SBREF; Run2; etc.) 
