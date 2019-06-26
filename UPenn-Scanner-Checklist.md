@@ -2,20 +2,22 @@ This page outlines all the steps necessary to initialize a real-time FMRI sessio
 
 **Prior to heading down to the scanner (ideally several days in advance), ensure pre-scanner checklist is done.**
 
-## Gather Equipment and Initialize Computer and Matlab
+## Gather Equipment and Initialize Computers and Matlab
 1. Gather equipment: 
-    1. Realtime GKA37 MacBookPro 
-    2. Charger  
-    3. Crossover Ethernet Cable
-    4. Ethernet-to-USB-C adapter. 
+    1. Realtime-computer
+        1. Realtime GKA37 MacBookPro 
+        2. Charger  
+        3. Crossover Ethernet Cable
+        4. Ethernet-to-USB-C adapter. 
+    2. Stimulus-computer (at-scanner computer)
+
 2. Log in as nfuser. (Ask GKA for password). 
 3. Plug crossover ethernet cable into any available ethernet port on the ethernet switch. (The switch is located behind the computer monitor that is on your left as you face the scanner. The switch itself is mounted on the underside of the shelf at about eye level). 
-4. Boot Matlab. `tbUseProject('neurofeedback');`
+4. Boot Matlab on realtime-computer and stimulus-computer then run `tbUseProject('neurofeedback');`
 5. Verify that the scanner computer is mounted (check the neurofeedbackLocalHook for the mount point, but default is `/tmp/realTime/RTexport_Current/`
 6. Verify that the parallel pool has started and is running. (`gcp` should have output - Connected: True). 
 
 ## Ensure Real-time Pipeline Provides Sensible Data
-1. 
-Sanity check for data quality (revise stimulus and runNeurofeedbackVerify scripts to do this). 
+1. On the realtime-computer, in `runNeurofeedback.m`, run example #2 - Sanity check. 
 How to run actual study. (Three separate streams - stimulus presentation, rt data collection, q+_TFE). 
 Also add suggested scanner protocol (SBREF; Verification run; SBREF; Run1; SBREF; Run2; etc.) 
