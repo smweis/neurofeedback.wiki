@@ -1,6 +1,6 @@
 This page outlines all the steps necessary to initialize a real-time FMRI session AT THE SCANNER. This is not the pre-scanner checklist. 
 
-** Prior to heading down to the scanner (ideally several days in advance), ensure pre-scanner checklist is done. **
+**Prior to heading down to the scanner (ideally several days in advance), ensure pre-scanner checklist is done.**
 
 ## Gather Equipment and Initialize Computer and Matlab
 1. Necessary equipment: realtime GKA37 MacBookPro + bag + charger + crossover Ethernet cable + ethernet-to-USB-C adapter. 
