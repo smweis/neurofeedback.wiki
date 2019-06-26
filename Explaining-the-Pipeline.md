@@ -2,9 +2,9 @@ A plain English explanation of how the pipeline works.
 
 The logic is to use an ROI mask in subject's own functional space on each DICOM acquired. Processing then proceeds on that masked volume. 
 
-Before the scan, you should have collected a T1w anatomical image and a scout T2*w image. You should also have identified the ROIs you are interested in analyzing and collected those. (Note: the pipeline is only set up now to collect real-time data for one ROI at a time.) The ROI should be registered into the subject's scout T2*w space. 
+Before the scan, you should have collected a T1w anatomical image and a scout EPI image. You should also have identified the ROIs you are interested in analyzing and collected those. (Note: the pipeline is only set up now to collect real-time data for one ROI at a time.) The ROI should be registered into the subject's scout EPI space. 
 
-At the start of each run, the ROI (now in subject's scout EPI space) is registered to either the first DICOM collected during the session (default), or to a single-band reference image collected during that session. The ROI is now in the subject's T2*w space for that run. [No motion correction is applied at this stage of the real-time pipeline]. 
+At the start of each run, the ROI (now in subject's scout EPI space) is registered to either the first DICOM collected during the session (default), or to a single-band reference image collected during that session. The ROI is now in the subject's EPI space for that run. [No motion correction is applied at this stage of the real-time pipeline]. 
 
 Once the ROI is registered, the real-time acquisition can begin. As data are collected by the scanner, the raw DICOMs are dumped into a directory that is named with information about the scan. 
 
