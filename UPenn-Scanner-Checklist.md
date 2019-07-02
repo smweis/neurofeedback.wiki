@@ -24,5 +24,5 @@ This page outlines all the steps necessary to initialize a real-time FMRI sessio
 
 ## Run the Q+ Study 
 1. On the realtime-computer, in `runNeurofeedback.m`, run example #3 - Q+. If using an SBREF, follow step 1 in the previous section. 
-2. On the realtime-computer, start a new instance of Matlab and run `tbUseProject('neurofeedback')`. 
+2. On the realtime-computer, start a new instance of Matlab [CTRL+click on Matlab icon; Open Additional Instance] and run `tbUseProject('neurofeedback')`. 
 3. On the realtime-computer, in the new instance of Matlab, run `runRealtimeQuestTFE.m`. 
