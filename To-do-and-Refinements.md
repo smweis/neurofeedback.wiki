@@ -1,5 +1,6 @@
 # Steve TODO
 * Create a pre-scanner checklist. 
+* Sort incoming directory of DICOMs in `checkForNewDicom.m` to be in order created.
 * Add suggested scanner protocol (SBREF; Verification run; SBREF; Run1; SBREF; Run2; etc.) 
 * Figure out a directory on the scanner computer that we can use to save the next stimulus. Then update line 156 of `runRealtimeQuestTFE.m` and lines 293 and 301 on `runStimulusSequence.m` to reflect this directory. 
 * Simplify and possibly refactor `registerToFirstDicom.m`
