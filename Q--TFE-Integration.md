@@ -1,6 +1,6 @@
 This page is a first attempt at synthesizing the methods and challenges for integrating the Quest+ framework with the temporal fitting engine for simulating fMRI data and for fitting multi-parameter psychometric functions. 
 
-# Q+
+# Quest plus
 
 ## Background
 
@@ -21,3 +21,6 @@ Q+ also requires a categorical output, but the BOLD signal is continuous. So, in
 Due to this estimation of the max BOLD signal on each trial, we must recalculate for each preceding trial which bin the BOLD value fell in. 
 
 For example, say that data from the 4th trial changed the parameter estimates, and therefore the estimated maximum BOLD value changed from 2.1 to 4.2. Let's also say that the preceding 3 trials yielded BOLD values of 0.8, 1.1, 1.4, and 0.2 (all relative to the 0 baseline trial). If we had 21 outcome categories, then those trials would have had outcomes values of 8, 11, 14, and 2. But, with the new max BOLD, they would change to 16, 22, 28, and 4. 
+
+# The Temporal Fitting Engine 
+
