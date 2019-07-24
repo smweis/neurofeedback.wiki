@@ -8,7 +8,7 @@ Quest plus (Q+) is an enhancement of the Quest framework for estimating psychome
 
 If the parameters are unknown but can be estimated within some range, then the parameter space (for 3 parameters) to search through is cubic and could be quite large. To discover those parameters, one would typically have to randomly vary temporal frequency, then estimate the best fit of the data. Randomly varying the temporal frequency is non-optimal because a given frequency may selected for which there is already a well-defined value, meaning minimal reductions in uncertainty about the parameter ranges. 
 
-Q+ uses the data from each trial to calculate which temporal frequency will lead to the greatest reduction in uncertainty about the parameter values. In other words, based on the data from trial 1, Q+ may identify 32 Hz as the temporal frequency that will reduce uncertainty about the parameter values the most. Then based on data from that trial, Q+ will make a new recommendation. 
+Q+ uses the current set of data to identify the stimulus which could be presented next to produce the greatest reduction in uncertainty about the parameter values. For example, based on the data from trials 1 to 10, Q+ may identify a presentation of 32 Hz flicker as the optimal next stimulus to maximally reduce uncertainty in the parameter values. Then based on data from that trial, Q+ will make a new recommendation. 
 
 ## Modifications
 
@@ -23,4 +23,3 @@ Due to this estimation of the max BOLD signal on each trial, we must recalculate
 For example, say that data from the 4th trial changed the parameter estimates, and therefore the estimated maximum BOLD value changed from 2.1 to 4.2. Let's also say that the preceding 3 trials yielded BOLD values of 0.8, 1.1, 1.4, and 0.2 (all relative to the 0 baseline trial). If we had 21 outcome categories, then those trials would have had outcomes values of 8, 11, 14, and 2. But, with the new max BOLD, they would change to 16, 22, 28, and 4. 
 
 # The Temporal Fitting Engine 
-
