@@ -52,7 +52,11 @@ Outline
 
 # Demonstration
 
-## Describe approach for the demonstration (e.g., scan parameters
+## Describe approach for the demonstration (e.g., scan parameters, Multi-band or not), the screen, the stimuli.
+
+## Datasets collected under QUEST+ and traditional method of constant stimulus procedures
+### QUEST+ output will tell us the confidence in the parameter estimate as a function of time.
+### Analyze the Constant stimuli data with progressively longer amounts of the data to determine parameter estimate confidence as a function of scan time
 
 # Discussion
 
