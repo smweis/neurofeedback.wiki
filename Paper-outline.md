@@ -17,6 +17,7 @@ Outline
 ## MRI / realtime setup -- Need anatomy from subject, get an ROI, having a registration target
 
 ## Going from raw DICOMS to time-series from an ROI
+
 ### Motion correction?
 ### Output: a file that contains a continuously updated time series derived from an ROI
 
