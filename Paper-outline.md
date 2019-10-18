@@ -13,7 +13,7 @@ Outline
 ## [Something to consider: when to introduce a specific psychophysical model vs. to speak in generalities]
 
 ![](https://raw.githubusercontent.com/smweis/smweis.github.io/master/files/Methods_Figure.png)
-
+Figure 1. An overview of the processing pipeline in converting a BOLD signal to a Quest+ outcome. An ROI is extracted during each TR as a human subject undergoes functional MRI (A) then averaged (black dots, B) and concatenated with previously collected TRs and modeled with the temporal fitting engine (TFE, red line, B). The TFE returns beta weights for each trial (blue lines, B). The TFE also models baseline trials together and rescales all BOLD values so that the baseline beta weight is 0. Each beta weight is then assigned a bin between 1 and 21 (although the number of bins is a parameter chosen by the experimenter). Bin size is determined by the estimation of a maximum BOLD value, which is initialized by the experimenter then estimated by Quest+. Bin numbers and stimulus frequency are then fed into Quest+........
 
 In these experiments, we will model a simple experiment in which a human subject views a flickering checkerboard at various temporal frequencies while undergoing functional MRI scanning. Various models have been proposed that can predict the response of primary visual cortex (V1) as a function of (log) temporal frequency. These include the Watson temporal model [CITE], the difference of exponentials [CITE], and the Naka-Rushton model [CITE]. Each of these models has multiple parameters, meaning the possible parameter space to explore while fitting models is intractable, thus making them difficult to fit without a large amount of data. 
 
