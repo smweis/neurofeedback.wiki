@@ -20,22 +20,24 @@ Our general approach is to integrate the temporal fitting engine (TFE) to model 
 
 Before implementing this approach with closed-loop real-time fMRI, we must address several challenges of varying difficulty. 
 
-## Turning the time-series into betas (i.e., beta values that express the response to a trial) 
+## Challenge 1: Turning the time-series into betas (i.e., beta values that express the response to a trial) 
 
 Constraining ourselves to a single ROI - primary visual cortex (V1), the output from a BOLD fMRI experiment is a timeseries. For simplicity, we average over the signal in V1 for every BOLD image (i.e., each TR). The first challenge to overcome is turning this timeseries into a series of beta weights, each of which corresponds to the signal in V1 in response to a stimulus. In order to know the response of a set of voxels in response to a stimulus, the hemodynamic response function must be modeled and beta weights extracted. The TFE has built-in tools to solve these problems. 
 
 ### Describe here the TFE
 
+[Geoff]? 
+
+## Challenge 2: BOLD signals are relative
+
+BOLD fMRI signals are relative, meaning there is no way to know what a minimum response to a trial might be. To handle this in the current experiment, we inserted 0hz frequency trials at the beginning of each run and every [6] trials. Each time a new baseline trial occurs, the TFE models all existing baseline trials together then re-scales all beta weights using the baseline trial as zero. 
 
 
-### Need to deal with the fact that BOLD fMRI signals are relative, only have values defined as difference between conditions
+## Challenge 3: BOLD signals are continuous but Quest+ requires discrete outcomes.
 
 
 
-
-## We have to map continuous BOLD beta values (% signal change) to discrete QUEST+ outcomes (bins)
-
-## Describe how we model the noisiness (sd) of the response as a Gaussian distribution of responses across bins.
+### Describe how we model the noisiness (sd) of the response as a Gaussian distribution of responses across bins.
 
 ## Describe the process of updating the QUEST model to get the next trial
 ### We do not know at the outset the maximum amplitude of the BOLD fMRI response, nor what will be the most effective stimulus at evoking that maximal response.
