@@ -12,21 +12,26 @@ Outline
 # Approach
 ## [Something to consider: when to introduce a specific psychophysical model vs. to speak in generalities]
 
-## Pipeline overview with a figure
+In these experiments, we will model a simple experiment in which a human subject views a flickering checkerboard at various temporal frequencies while undergoing functional MRI scanning. Various models have been proposed that can predict the response of primary visual cortex (V1) as a function of (log) temporal frequency. These include the Watson temporal model [CITE], the difference of exponentials [CITE], and the Naka-Rushton model [CITE]. Each of these models has multiple parameters, meaning the possible parameter space to explore while fitting models is intractable, thus making them difficult to fit without a large amount of data. 
 
-## MRI / realtime setup -- Need anatomy from subject, get an ROI, having a registration target
+Quest+, a Bayesian implementation of a staircase procedure, can potentially give traction on this issue. As an experiment proceeds, Quest+ can control which stimulus frequency to present next on the basis of previously observed frequency-V1 response pairings. Because Q+ can choose the stimulus frequency that will potentially improve model fit the greatest, this may result in less data to converge on a good model solution. 
 
-## Going from raw DICOMS to time-series from an ROI
+Our general approach is to integrate the temporal fitting engine (TFE) to model the continuous BOLD signal and extract beta values, with Quest+ to update psychophysical model parameters on the basis of expected stimulus-response pairings. Using closed-loop real-time fMRI, we can model the BOLD signal on the fly with the TFE and feed this output to Q+ to suggest the next trial. 
 
-### Motion correction?
-### Output: a file that contains a continuously updated time series derived from an ROI
-
-## Cleaning up a continuously updated time-series
-### Correction for linear drift? Other kinds of confounds prior to analysis? Mean centering.
+Before implementing this approach with closed-loop real-time fMRI, we must address several challenges of varying difficulty. 
 
 ## Turning the time-series into betas (i.e., beta values that express the response to a trial) 
+
+Constraining ourselves to a single ROI - primary visual cortex (V1), the output from a BOLD fMRI experiment is a timeseries. For simplicity, we average over the signal in V1 for every BOLD image (i.e., each TR). The first challenge to overcome is turning this timeseries into a series of beta weights, each of which corresponds to the signal in V1 in response to a stimulus. In order to know the response of a set of voxels in response to a stimulus, the hemodynamic response function must be modeled and beta weights extracted. The TFE has built-in tools to solve these problems. 
+
 ### Describe here the TFE
+
+
+
 ### Need to deal with the fact that BOLD fMRI signals are relative, only have values defined as difference between conditions
+
+
+
 
 ## We have to map continuous BOLD beta values (% signal change) to discrete QUEST+ outcomes (bins)
 
@@ -52,6 +57,25 @@ Outline
 ## Computation time on typical hardware
 
 # Demonstration
+
+## Pipeline overview with a figure
+
+
+
+## MRI / realtime setup -- Need anatomy from subject, get an ROI, having a registration target
+
+## Going from raw DICOMS to time-series from an ROI
+
+
+
+### Motion correction?
+
+
+
+### Output: a file that contains a continuously updated time series derived from an ROI
+
+## Cleaning up a continuously updated time-series
+### Correction for linear drift? Other kinds of confounds prior to analysis? Mean centering.
 
 ## Describe approach for the demonstration (e.g., scan parameters, Multi-band or not), the screen, the stimuli.
 
