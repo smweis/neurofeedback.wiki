@@ -12,6 +12,9 @@ Outline
 # Approach
 ## [Something to consider: when to introduce a specific psychophysical model vs. to speak in generalities]
 
+![](https://raw.githubusercontent.com/smweis/smweis.github.io/master/files/Methods_Figure.png)
+
+
 In these experiments, we will model a simple experiment in which a human subject views a flickering checkerboard at various temporal frequencies while undergoing functional MRI scanning. Various models have been proposed that can predict the response of primary visual cortex (V1) as a function of (log) temporal frequency. These include the Watson temporal model [CITE], the difference of exponentials [CITE], and the Naka-Rushton model [CITE]. Each of these models has multiple parameters, meaning the possible parameter space to explore while fitting models is intractable, thus making them difficult to fit without a large amount of data. 
 
 Quest+, a Bayesian implementation of a staircase procedure, can potentially give traction on this issue. As an experiment proceeds, Quest+ can control which stimulus frequency to present next on the basis of previously observed frequency-V1 response pairings. Because Q+ can choose the stimulus frequency that will potentially improve model fit the greatest, this may result in less data to converge on a good model solution. 
